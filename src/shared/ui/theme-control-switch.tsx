@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  ToggleGroup,
-  ToggleGroupItem,
-  useMounted,
-} from '@stylelist94/nine-beauty-actress';
+import { ToggleGroup, ToggleGroupItem } from '@stylelist94/nine-beauty-actress';
 import { useSyncExternalStore, type SVGProps } from 'react';
 
 const subscribe = (callback: () => void) => {
@@ -38,7 +34,6 @@ const iconProps = {
 } satisfies SVGProps<SVGSVGElement>;
 
 const ThemeControlSwitch = () => {
-  const isMounted = useMounted();
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const handleThemeChange = (value: ThemeValue | '') => {
@@ -46,8 +41,6 @@ const ThemeControlSwitch = () => {
     localStorage.setItem('theme', value);
     window.dispatchEvent(new Event('theme-change'));
   };
-
-  if (!isMounted) return null;
 
   return (
     <ToggleGroup

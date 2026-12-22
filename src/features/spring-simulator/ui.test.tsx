@@ -115,7 +115,7 @@ describe('<SpringSimulator />', () => {
   it('should be selected to preset', async () => {
     render(<SpringSimulator />);
 
-    const trigger = screen.getByRole('combobox');
+    const trigger = screen.getByRole('button', { name: '프리셋' });
     fireEvent.click(trigger);
 
     const optionScrollLinked = await screen.findByText(/Scroll linked/i);
