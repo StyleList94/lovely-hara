@@ -41,7 +41,7 @@ describe('<ThemeControlSwitch />', () => {
   it('should render', () => {
     render(<ThemeControlSwitch />);
 
-    const toggleGroup = screen.getByRole('group', {
+    const toggleGroup = screen.getByRole('radiogroup', {
       name: /theme control switch/,
     });
 

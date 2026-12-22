@@ -19,7 +19,7 @@
   "dependencies": {
     "@astrojs/cloudflare": "15.0.0",
     "@astrojs/react": "7.1.11",
-    "@stylelist94/nine-beauty-actress": "^2.2.0",
+    "@stylelist94/nine-beauty-actress": "^3.0.2",
     "astro": "7.5.3",
     "bignumber.js": "^11.1.5",
     "clsx": "^2.1.1",
