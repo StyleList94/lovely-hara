@@ -5,24 +5,24 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import SpringSimulator from './ui';
 
 /* oxlint-disable react/no-this-in-sfc */
-const ResizeObserverMock = vi.fn<() => void>(
-  function ResizeObserverMock(this: ResizeObserver) {
-    this.observe = vi.fn<ResizeObserver['observe']>();
-    this.unobserve = vi.fn<ResizeObserver['unobserve']>();
-    this.disconnect = vi.fn<ResizeObserver['disconnect']>();
-  },
-);
+const ResizeObserverMock = vi.fn<() => void>(function ResizeObserverMock(
+  this: ResizeObserver,
+) {
+  this.observe = vi.fn<ResizeObserver['observe']>();
+  this.unobserve = vi.fn<ResizeObserver['unobserve']>();
+  this.disconnect = vi.fn<ResizeObserver['disconnect']>();
+});
 vi.stubGlobal('ResizeObserver', ResizeObserverMock);
 
-const MutationObserverMock = vi.fn<() => void>(
-  function MutationObserverMock(this: MutationObserver) {
-    this.observe = vi.fn<MutationObserver['observe']>();
-    this.disconnect = vi.fn<MutationObserver['disconnect']>();
-    this.takeRecords = vi
-      .fn<MutationObserver['takeRecords']>()
-      .mockReturnValue([]);
-  },
-);
+const MutationObserverMock = vi.fn<() => void>(function MutationObserverMock(
+  this: MutationObserver,
+) {
+  this.observe = vi.fn<MutationObserver['observe']>();
+  this.disconnect = vi.fn<MutationObserver['disconnect']>();
+  this.takeRecords = vi
+    .fn<MutationObserver['takeRecords']>()
+    .mockReturnValue([]);
+});
 vi.stubGlobal('MutationObserver', MutationObserverMock);
 /* oxlint-enable react/no-this-in-sfc */
 
