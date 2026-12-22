@@ -15,7 +15,7 @@ export default {
   '*.astro': (filenames) => {
     const files = filenames.map((file) => path.relative(process.cwd(), file));
     return [
-      `prettier --write ${files.join(' ')}`,
+      `oxfmt --write ${files.join(' ')}`,
       `eslint --fix ${files.join(' ')}`,
     ];
   },

@@ -5,9 +5,9 @@ import type { IconConversionResult } from './types';
 import { actions, type SafeResult } from 'astro:actions';
 import { withState } from '@astrojs/react/actions';
 import {
+  startTransition,
   useActionState,
   useCallback,
-  useEffect,
   useState,
   type ChangeEvent,
 } from 'react';
@@ -29,18 +29,42 @@ const initialConvertState: SafeResult<FormData, IconConversionResult> = {
   error: undefined,
 };
 
-const IconConverter = () => {
-  const [state, formAction, isPending] = useActionState(
-    withState(actions.convertToICO),
-    initialConvertState,
-  );
+const submitIcon = withState(actions.convertToICO);
 
+const downloadIcon = (iconData: string) => {
+  const link = document.createElement('a');
+  link.href = `data:image/x-icon;base64,${iconData}`;
+  link.download = 'favicon.ico';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
+
+const IconConverter = () => {
   const [previewInfo, setPreviewInfo] = useState<{
     name: string;
     dataUrl: string;
   } | null>(null);
 
   const [uploaderKey, setUploaderKey] = useState(0);
+
+  const [state, formAction, isPending] = useActionState(
+    async (...args: Parameters<typeof submitIcon>) => {
+      const result = await submitIcon(...args);
+
+      if (result.data?.iconData) {
+        downloadIcon(result.data.iconData);
+
+        startTransition(() => {
+          setPreviewInfo(null);
+          setUploaderKey((prev) => prev + 1); // Force FileUploader remount
+        });
+      }
+
+      return result;
+    },
+    initialConvertState,
+  );
 
   const updatePreview = useCallback((file: File) => {
     const reader = new FileReader();
@@ -54,20 +78,6 @@ const IconConverter = () => {
     const file = e.target.files?.[0];
     if (file) updatePreview(file);
   };
-
-  useEffect(() => {
-    if (state.data?.iconData) {
-      const link = document.createElement('a');
-      link.href = `data:image/x-icon;base64,${state.data.iconData}`;
-      link.download = 'favicon.ico';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-
-      setPreviewInfo(null);
-      setUploaderKey((prev) => prev + 1); // Force FileUploader remount
-    }
-  }, [state.data?.iconData]);
 
   return (
     <Card className="w-full">

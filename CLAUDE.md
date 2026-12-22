@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 bun run dev           # dev server
 bun run build         # production build (Cloudflare Workers)
-bun run preview       # build + wrangler local preview
+bun run preview       # build + local preview in workerd
 bun run deploy        # build + deploy to Cloudflare
 bun run lint          # eslint
 bun run test          # vitest run (all tests)
@@ -53,7 +53,7 @@ Exception: `blog-feed/` and `play-ball/` use `index.astro` as entry point (Astro
 - **Named exports only** in public API (`export { default as X } from './ui'`). `export { default }` is banned by ESLint `no-restricted-exports`
 - **bun** as package manager (not npm/npx)
 - **ESLint v9** flat config (`eslint.config.mjs`), self-excluded via globalIgnores — must stay in globalIgnores or `eslint-plugin-import` fails to parse it
-- **Prettier** with `prettier-plugin-astro`
+- **Oxfmt** formats every file, including `.astro`
 - **Husky** + **lint-staged** pre-commit hook
 - `import/prefer-default-export: off`
 
